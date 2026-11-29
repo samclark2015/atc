@@ -51,7 +51,7 @@ def convert_icao(value: str, direction) -> str:
 @converter("altimeter")
 def convert_altimeter(value: str, direction) -> float:
     if direction == "in":
-        match = re.search(r"\d", value)
+        match = re.search(r"(\d)\D*(\d)\D*(\d)\D*(\d)", value)
         if match:
             value = (
                 int(match.group(1)) * 10

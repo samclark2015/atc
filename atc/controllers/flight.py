@@ -60,17 +60,17 @@ class FlightController(Controller):
 
     @handles("readback:alt_change")
     @requires_flightplan
-    def handle_alt_change(self, data):
+    def handle_alt_change_readback(self, data):
         fpl: FlightPlan = self.coordinator.state["fpl"]
         alt = self.coordinator.state["alt"]
         asn = self.coordinator.state["assigned_alt"]
 
         if data["altitude"] != asn:
-            direction = "climb" if data["altitude"] > alt else "descend"
+            direction = "climb" if asn > alt else "descend"
             return "request:alt_change:ok", {
                 "callsign": fpl.callsign,
                 "dir": direction,
-                "alt": data["altitude"],
+                "alt": asn,
             }
 
     @handles("request:dir_wpt")

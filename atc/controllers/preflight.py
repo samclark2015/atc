@@ -32,6 +32,8 @@ class GroundController(Controller):
             self.coordinator.state["waypoints"] = wpts = fpl.waypoints.copy()
             self.coordinator.state["next_wpt"] = wpts.pop(0)
 
+        else:
+            fpl = self.coordinator.state["fpl"]
         self.coordinator.state["clearance"] = True
         return "request:clearance:ok", {
             "runway": fpl.dep_rwy,
